@@ -225,7 +225,6 @@ export type StaticCanvasAppState = Readonly<
     frameRendering: AppState["frameRendering"];
     currentHoveredFontFamily: AppState["currentHoveredFontFamily"];
     hoveredElementIds: AppState["hoveredElementIds"];
-    suggestedBinding: AppState["suggestedBinding"];
     // Cropping
     croppingElementId: AppState["croppingElementId"];
   }
@@ -390,6 +389,8 @@ export interface AppState extends ElementsState {
 
   exportBackground: boolean;
   exportEmbedScene: boolean;
+  /** file type last picked in the image export dialog */
+  exportFileType: "png" | "svg";
   exportWithDarkMode: boolean;
   exportScale: number;
   currentItemStickynoteStrokeColor: string;
@@ -420,7 +421,8 @@ export interface AppState extends ElementsState {
   openSidebar: { name: SidebarName; tab?: SidebarTabName } | null;
   openDialog:
     | null
-    | { name: "imageExport" | "help" | "jsonExport" }
+    | { name: "imageExport"; confirmClipboardSize?: boolean }
+    | { name: "help" | "jsonExport" }
     | { name: "ttd"; tab: "text-to-diagram" | "mermaid" }
     | { name: "commandPalette" }
     | { name: "settings" }
@@ -1323,6 +1325,7 @@ export type AppClassProperties = {
   id: App["id"];
   onInsertElements: App["onInsertElements"];
   onExportImage: App["onExportImage"];
+  onPngSaveEmitter: App["onPngSaveEmitter"];
   viewport: App["viewport"];
   wheel: App["wheel"];
   addFiles: App["addFiles"];
@@ -1645,6 +1648,21 @@ export type GenerateDiagramToCode = (props: {
    */
   onPartial?: (html: string) => void;
 }) => MaybePromise<{ html: string }>;
+
+/**
+ * Renders the content of the (host app UI) overlay shown over an `iframe`
+ * element whose generation failed. Return `null`/`undefined` to fall back to
+ * the default error message.
+ *
+ * NOTE: `code` and `message` come from element data, which may be supplied
+ * by collaborators, share links, or files. Treat them as untrusted: only use
+ * `code` to pick host-authored content, and render `message` as plain text
+ * (never as HTML, nor as or inside a link/URL).
+ */
+export type RenderDiagramToCodeError = (error: {
+  code: string;
+  message?: string;
+}) => React.ReactNode | null | undefined;
 
 /**
  * Value of the `data-viewport-ui` attribute, marking a DOM node as a UI

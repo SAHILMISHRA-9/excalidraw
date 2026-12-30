@@ -498,6 +498,10 @@ export { parseLibraryTokensFromUrl, useHandleLibrary } from "./data/library";
 
 export { Sidebar } from "./components/Sidebar/Sidebar";
 export { Button } from "./components/Button";
+export {
+  ProgressRing,
+  type ProgressRingProps,
+} from "./components/ProgressRing";
 export { Footer };
 export { Region };
 export type {
@@ -536,6 +540,8 @@ export type {
   ViewportStatusFrame,
   ElementRenderOverride,
   ElementRenderOverrides,
+  GenerateDiagramToCode,
+  RenderDiagramToCodeError,
 } from "./types";
 
 export { zoomToFitBounds, DEFAULT_OVERSCROLL } from "./viewport";
@@ -596,7 +602,10 @@ export {
 
 export { elementsOverlappingBBox } from "@excalidraw/element";
 
-export { DiagramToCodePlugin } from "./components/DiagramToCodePlugin/DiagramToCodePlugin";
+export {
+  DiagramToCodePlugin,
+  DiagramToCodeError,
+} from "./components/DiagramToCodePlugin/DiagramToCodePlugin";
 export { getDataURL } from "./data/blob";
 export { isElementLink } from "@excalidraw/element";
 
